@@ -17,3 +17,9 @@
 `Get-ChildItem -Recurse 'VID_20*.*' | Rename-Item -NewName { $_.Name -Replace 'VID_20','20' } -Passthru`
 
 `Get-ChildItem -Recurse '20??????_*.*' | Rename-Item -NewName { $_.Name -Replace '_','-' } -PassThru`
+
+### Powershell Windows 10 debloat, with Gridview popup (so you can select which apps to remove):
+
+`Get-AppXPackage | Out-GridView -Passthru | Remove-AppXPackage`
+`Get-AppXPackage -AllUsers | Out-GridView -Passthru | Remove-AppXPackage`
+`Get-AppxProvisionedPackage -Online | Out-GridView -PassThru | Remove-AppxProvisionedPackage -Online`
